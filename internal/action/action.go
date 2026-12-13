@@ -42,13 +42,13 @@ func Create(root string) error {
 		return ErrCreateManifest
 	}
 
-	preScriptPath := filepath.Join(actionPath, "pre.js")
+	preScriptPath := filepath.Join(actionPath, "pre.mjs")
 	if err := os.WriteFile(preScriptPath, script, 0o660); err != nil {
 		_ = os.RemoveAll(actionPath)
 		return ErrCreateScript
 	}
 
-	mainScriptPath := filepath.Join(actionPath, "main.js")
+	mainScriptPath := filepath.Join(actionPath, "main.mjs")
 	if err := os.WriteFile(mainScriptPath, []byte{}, 0o660); err != nil {
 		_ = os.RemoveAll(actionPath)
 		return ErrCreateScript

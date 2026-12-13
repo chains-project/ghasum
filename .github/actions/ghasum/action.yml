@@ -25,5 +25,5 @@ inputs:
 
 runs:
   using: node24
-  main: main.js
-  pre: pre.js
+  main: main.mjs
+  pre: pre.mjs

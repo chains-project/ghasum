@@ -5,8 +5,8 @@ stdout 'Ok'
 cmp target/.github/workflows/gha.sum .want/gha.sum
 
 exists target/.github/actions/ghasum/action.yml
-exists target/.github/actions/ghasum/pre.js
-exists target/.github/actions/ghasum/main.js
+exists target/.github/actions/ghasum/pre.mjs
+exists target/.github/actions/ghasum/main.mjs
 
 rm target/.github/actions/ghasum
 rm target/.github/workflows/gha.sum

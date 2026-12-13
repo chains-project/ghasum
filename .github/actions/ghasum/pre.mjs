@@ -59,9 +59,9 @@ try {
 	}
 
 	const cwd = await mkdtemp(join(tmpdir(), 'ghasum-'));
-	exec(["gh", "release", "download", VERSION, "--repo", GHASUM_REPOSITORY, "--pattern", CHECKSUM_FILE], { cwd });
+	retry(() => exec(["gh", "release", "download", VERSION, "--clobber", "--repo", GHASUM_REPOSITORY, "--pattern", CHECKSUM_FILE], { cwd }));
 	await sum(cwd, CHECKSUM_FILE, 256, CHECKSUM, null);
-	exec(["gh", "release", "download", VERSION, "--repo", GHASUM_REPOSITORY, "--pattern", archive], { cwd });
+	retry(() => exec(["gh", "release", "download", VERSION, "--clobber","--repo", GHASUM_REPOSITORY, "--pattern", archive], { cwd }));
 	await sum(cwd, archive, 512, null, CHECKSUM_FILE);
 	exec(["tar", "-xf", archive], { cwd });
 
@@ -90,7 +90,7 @@ function exec(command, opts) {
 
 	const cmd = command[0];
 	const args = command.slice(1, command.length);
-	const { status } = spawnSync(cmd, args,  {
+	const { status } = spawnSync(cmd, args, {
 		env: { ...env, GITHUB_TOKEN },
 		stdio: "inherit" ,
 		...opts
@@ -99,6 +99,19 @@ function exec(command, opts) {
 	if (status !== 0) {
 		throw new Error("Command failed");
 	}
+}
+
+function retry(callback) {
+	for (let i = 1; i < 4; i++) {
+		try {
+			return callback();
+		} catch {
+			console.warn(`::warning::operation failed, waiting ${5**i} (${i}/3)`);
+			wait(5**i);
+		}
+	}
+
+	return callback();
 }
 
 async function sum(wd, target, algo, sum, sumfile) {
@@ -123,4 +136,9 @@ async function sum(wd, target, algo, sum, sumfile) {
 
 function nuke() {
 	exec(["rm", "-rf", cache]);
+}
+
+function wait(seconds) {
+	const end = Date.now() + (seconds * 1000);
+	while (Date.now() < end) {}
 }
