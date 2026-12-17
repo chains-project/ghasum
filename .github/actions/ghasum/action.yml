@@ -5,7 +5,7 @@ inputs:
   checksum:
     description: The checksum of the ghasum checksums file.
     required: false
-    default: sha256:881d0ea994c0add2e369a7562479396fb516d6d35626c6652dc491bb2ed4a11f
+    default: sha256:4b9df56be2635a21af2092f194ce62c239003f7b5b78f1da8d3ce6c3e45b59e1
   mode:
     description: Whether to 'verify' checksums or just 'install' ghasum.
     required: false
@@ -17,7 +17,7 @@ inputs:
   version:
     description: The version of ghasum to use.
     required: false
-    default: v0.6.4
+    default: v0.6.5
   workflow:
     description: The workflow to verify.
     required: false

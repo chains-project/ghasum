@@ -12,13 +12,17 @@ Versioning].
 
 ## [Unreleased]
 
+- _No changes yet_
+
+## [v0.6.5] - 2026-12-17
+
 ### Enhancements
 
 - Generate a local action for integration purposes on initialization.
 
 ### Security
 
-- Upgrade Go to `v1.27.3`.
+- Upgrade Go to `v1.27.5`.
 - Upgrade go-git to `v5.19.2`.
 - Upgrade `golang.org/x/crypto` to `v0.56.0`.
 
