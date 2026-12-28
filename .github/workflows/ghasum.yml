@@ -13,7 +13,7 @@ jobs:
     if: github.event_name == 'push' && github.actor == 'renovate[bot]'
     steps:
     - name: Create automation token
-      uses: actions/create-github-app-token@1b10c78c7865c340bc4f6099eb2f838309f1e8c3 # v3.1.1
+      uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
       id: automation-token
       with:
         client-id: ${{ secrets.AUTOMATION_APP_ID }}
