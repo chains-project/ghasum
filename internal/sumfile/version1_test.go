@@ -1,4 +1,4 @@
-// Copyright 2024-2025 Eric Cornelissen
+// Copyright 2024-2026 Eric Cornelissen
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -73,6 +73,8 @@ func TestVersion1(t *testing.T) {
 }
 
 func TestDecodeV1(t *testing.T) {
+	t.Parallel()
+
 	t.Run("Valid examples", func(t *testing.T) {
 		t.Parallel()
 
@@ -192,6 +194,8 @@ func TestDecodeV1(t *testing.T) {
 }
 
 func TestEncodeV1(t *testing.T) {
+	t.Parallel()
+
 	t.Run("Valid examples", func(t *testing.T) {
 		t.Parallel()
 
