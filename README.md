@@ -33,6 +33,17 @@ For further help with using `ghasum` run:
 ghasum help
 ```
 
+### Shell completion
+
+From a checkout of this repository, source the script for your shell:
+
+- Bash: `source completions/ghasum.bash`
+- Zsh (after `compinit`): `source completions/ghasum.zsh`
+- Fish: `source completions/ghasum.fish`
+
+Type `ghasum ` and press Tab to complete a command. You can also complete
+`ghasum help ` and `ghasum cache `. The scripts do not run `ghasum`.
+
 ## Integration
 
 To use `ghasum` in your GitHub Actions workflows use the local action generated
