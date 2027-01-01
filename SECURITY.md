@@ -7,7 +7,7 @@ appreciate your efforts to responsibly disclose your findings. Due to the
 non-funded and open-source nature of the project, we take a best-efforts
 approach when it comes to engaging with security reports.
 
-This document should be considered expired after 2027-01-01. If you are reading
+This document should be considered expired after 2027-06-01. If you are reading
 this after that date, try to find an up-to-date version in the official source
 repository.
 
@@ -47,7 +47,8 @@ publicly because it is not considered sensitive.
 
 - A failure to enforce checksums per the specification.
 - Violations of the confidentiality of a target repository's files.
-- Insecure suggestions or snippets in the documentation.
+- Insecure suggestions or snippets in the documentation, unless explicitly
+  stated.
 - Security misconfigurations in the continuous integration and delivery pipeline
   or software supply chain.
 
@@ -69,6 +70,7 @@ Try to include as many of the following items as possible in a security report:
 - The earliest affected version
 - A suggested patch
 - An automated regression test
+- A fuzz input seed or test
 
 [cwe]: https://cwe.mitre.org/
 
@@ -86,18 +88,22 @@ considered untrusted.
 ## Advisories
 
 An advisory will be created only if a vulnerability affects at least one
-released versions of the project. The affected versions range of an advisory
+released version of the project. The affected version range of an advisory
 will by default include all unsupported versions of the project at the time of
 disclosure.
 
 All advisories are listed in the table below, ordered most to least recent by
 publication date.
 
-| ID               | Date       | Affected version(s) | Patched version(s) |
-| :--------------- | :--------- | :------------------ | :----------------- |
-| -                | -          | -                   | -                  |
+| ID               | Date       | Affected version(s) | Patched version(s) | Credit |
+| :--------------- | :--------- | :------------------ | :----------------- | :----- |
+| -                | -          | -                   | -                  | -      |
 
 ## Acknowledgments
+
+If you conduct a security audit of this project we would like to acknowledge it.
+If you found a security issue, you will be credited in the advisory. If you find
+nothing but the audit report is publicly available we will acknowledge it too.
 
 We would like to publicly thank the following reporters:
 

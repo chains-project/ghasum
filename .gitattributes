@@ -3,4 +3,6 @@
 * text=auto
 
 # don't diff machine generated files
+capabilities.json -diff
+ghasum.sum -diff
 go.sum -diff

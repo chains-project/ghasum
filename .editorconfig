@@ -8,15 +8,19 @@ insert_final_newline=true
 max_line_length=80
 trim_trailing_whitespace=true
 
-[Containerfile*]
-indent_style=tab
-
 [LICENSE]
 indent_size=unset
 indent_style=space
 
 [*.go]
 indent_style=tab
+
+[*.js]
+indent_style=tab
+
+[*.json]
+indent_size=2
+indent_style=space
 
 [*.md]
 indent_size=unset

@@ -1,6 +1,6 @@
 // MIT No Attribution
 //
-// Copyright (c) 2026 Eric Cornelissen
+// Copyright (c) 2027 Eric Cornelissen
 //
 // Permission is hereby granted, free of charge, to any person obtaining a copy
 // of this software and associated documentation files (the "Software"), to deal
@@ -32,7 +32,6 @@ import (
 	"os"
 	"os/exec"
 	"regexp"
-	"runtime"
 	"strings"
 )
 
@@ -182,30 +181,6 @@ func TaskCoverage(t *T) error {
 		"go test -coverprofile cover.out ./...",
 		"go tool cover -html cover.out -o cover.html",
 	)
-}
-
-// Run an ephemeral development environment container.
-func TaskDevEnv(t *T) error {
-	wd, err := os.Getwd()
-	if err != nil {
-		return err
-	}
-
-	var (
-		engine = t.Env("CONTAINER_ENGINE", "docker")
-		build  = fmt.Sprintf(
-			"%s build --build-arg GO_VERSION=%s --file Containerfile.dev --tag ghasum-dev-img .",
-			engine,
-			runtime.Version()[2:],
-		)
-		run = fmt.Sprintf(
-			"%s run -it --rm --workdir /ghasum --mount 'type=bind,source=%s,target=/ghasum' --name ghasum-dev-env ghasum-dev-img",
-			engine,
-			wd,
-		)
-	)
-
-	return t.Exec(build, run)
 }
 
 // Format the source code.

@@ -21,13 +21,8 @@ If you decide to make a contribution, please use the following workflow:
 To be able to contribute you need the following tooling:
 
 - [git];
-- [Go] v1.21.5 or later;
+- [Go] v1.27.0 or later;
 - (Recommended) a code editor with [EditorConfig] support;
-
-Or a [OCI] compatible container engine, in which case you can run an ephemeral
-development container using the command `go run tasks.go dev-env`  (if you don't
-have [Go] installed, manually run the commands from the `TaskDevEnv` function in
-the `tasks.go` file).
 
 ## Tasks
 
@@ -44,7 +39,23 @@ We recommend configuring the following command alias:
 alias gask='go run tasks.go'
 ```
 
+## AI Use Policy
+
+This project accepts contributions made with the *help* of AI, but not by AI.
+The decision whether this is the case is at the discretion of the maintainers.
+
+All contributions made with the help of AI should include an `Assisted-by` tag
+at the end of the commit message. For example:
+
+```text
+Assisted-by: Claude Sonnet 4.6
+```
+
+The tag's value should include at least the model version and may include an
+agent name in parentheses.
+
+An AI tool *must* not be the commit author or listed in a `Co-authored-by` tag.
+
 [editorconfig]: https://editorconfig.org/
 [git]: https://git-scm.com/
 [go]: https://go.dev/
-[oci]: https://opencontainers.org/
